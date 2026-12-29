@@ -1,0 +1,1425 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#17181b">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%20%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%23121316%22%2F%3E%20%3Cg%20fill%3D%22%232c3036%22%20stroke%3D%22%234a4f57%22%20stroke-width%3D%221%22%3E%20%3Crect%20x%3D%2250.0%22%20y%3D%2229.0%22%20width%3D%226%22%20height%3D%226%22%20transform%3D%22rotate(0%2053.0%2032.0)%22%2F%3E%20%3Crect%20x%3D%2247.2%22%20y%3D%2239.5%22%20width%3D%226%22%20height%3D%226%22%20transform%3D%22rotate(30%2050.2%2042.5)%22%2F%3E%20%3Crect%20x%3D%2239.5%22%20y%3D%2247.2%22%20width%3D%226%22%20height%3D%226%22%20transform%3D%22rotate(60%2042.5%2050.2)%22%2F%3E%20%3Crect%20x%3D%2229.0%22%20y%3D%2250.0%22%20width%3D%226%22%20height%3D%226%22%20transform%3D%22rotate(90%2032.0%2053.0)%22%2F%3E%20%3Crect%20x%3D%2218.5%22%20y%3D%2247.2%22%20width%3D%226%22%20height%3D%226%22%20transform%3D%22rotate(120%2021.5%2050.2)%22%2F%3E%20%3Crect%20x%3D%2210.8%22%20y%3D%2239.5%22%20width%3D%226%22%20height%3D%226%22%20transform%3D%22rotate(150%2013.8%2042.5)%22%2F%3E%20%3Crect%20x%3D%228.0%22%20y%3D%2229.0%22%20width%3D%226%22%20height%3D%226%22%20transform%3D%22rotate(180%2011.0%2032.0)%22%2F%3E%20%3Crect%20x%3D%2210.8%22%20y%3D%2218.5%22%20width%3D%226%22%20height%3D%226%22%20transform%3D%22rotate(210%2013.8%2021.5)%22%2F%3E%20%3Crect%20x%3D%2218.5%22%20y%3D%2210.8%22%20width%3D%226%22%20height%3D%226%22%20transform%3D%22rotate(240%2021.5%2013.8)%22%2F%3E%20%3Crect%20x%3D%2229.0%22%20y%3D%228.0%22%20width%3D%226%22%20height%3D%226%22%20transform%3D%22rotate(270%2032.0%2011.0)%22%2F%3E%20%3Crect%20x%3D%2239.5%22%20y%3D%2210.8%22%20width%3D%226%22%20height%3D%226%22%20transform%3D%22rotate(300%2042.5%2013.8)%22%2F%3E%20%3Crect%20x%3D%2247.2%22%20y%3D%2218.5%22%20width%3D%226%22%20height%3D%226%22%20transform%3D%22rotate(330%2050.2%2021.5)%22%2F%3E%20%3C%2Fg%3E%20%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2218%22%20fill%3D%22%231b1d20%22%20stroke%3D%22%233b3f45%22%20stroke-width%3D%221.5%22%2F%3E%20%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%226.5%22%20fill%3D%22%230c0d0f%22%20stroke%3D%22%235a5f67%22%20stroke-width%3D%221.2%22%2F%3E%20%3Crect%20x%3D%2227.5%22%20y%3D%2227.5%22%20width%3D%229%22%20height%3D%229%22%20rx%3D%221%22%20transform%3D%22rotate(45%2032%2032)%22%20fill%3D%22%2307080a%22%20stroke%3D%22%236b7078%22%20stroke-width%3D%220.8%22%2F%3E%20%3C%2Fsvg%3E">
+<title>发条 · 把这件事拧进去</title>
+<style>
+  :root{
+    --bg:#121316;
+    --cell:#1d1f23;
+    --face1:#0f1012; --face2:#2a2d32; --face3:#16181b; --faceEdge:#3b3f45; --faceHi:#8b9097;
+    --rod:#c4c8cd; --rodHi:#f3f4f5; --rodSh:#7d8289;
+    --ink:#e9e6df; --inkDim:#8f9299; --inkFaint:#5c6067;
+    --hot:241,101,44;             /* 张力色：锈橙（拧紧） */
+    --cold:132,178,168;           /* 放松色：青瓷（松开） */
+    --hair:rgba(233,230,223,.10);
+    --fs:118px;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);
+    font-family:"PingFang SC","HarmonyOS Sans SC","MiSans","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased;overscroll-behavior:none;touch-action:none;user-select:none;-webkit-user-select:none}
+  #app{position:fixed;inset:0;max-width:560px;margin:0 auto;overflow:hidden}
+  @media (min-width:700px){
+    #app{border-left:1px solid rgba(233,230,223,.08);border-right:1px solid rgba(233,230,223,.08)}
+  }
+  canvas#stage{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+
+  /* ---------- 可点区域（不按比例缩放） ---------- */
+  .layer{position:absolute;inset:0}
+  #leadTop{position:absolute;left:22px;right:60px;top:calc(26px + env(safe-area-inset-top));pointer-events:none}
+  #leadTop .k{font-size:10.5px;letter-spacing:.42em;color:var(--inkFaint)}
+  #leadTop .t{margin-top:7px;font-size:15px;line-height:1.55;color:var(--ink);opacity:.94}
+  #leadTop .t:empty{display:none}
+  #leadTop .t .hl{color:rgba(var(--hot),.95)}
+  .ico{position:absolute;right:16px;z-index:3;width:44px;height:44px;display:grid;place-items:center;border:0;background:none;padding:0;
+    border-radius:50%;color:var(--inkDim);transition:color .4s, opacity .5s}
+  .ico:active{color:var(--ink)}
+  #btnAdd{top:calc(14px + env(safe-area-inset-top))}
+  #btnMemo{top:calc(14px + env(safe-area-inset-top));right:66px;color:#63676e}
+  #btnAdd.on{color:rgba(var(--hot),1)}
+  #btnSound{bottom:calc(16px + env(safe-area-inset-bottom))}
+
+  #readout{position:absolute;left:0;right:0;pointer-events:none;text-align:center;opacity:0;transition:opacity .3s}
+  #readout .row{display:flex;align-items:baseline;justify-content:center;gap:7px}
+  #readout .num{font-size:15px;color:var(--inkDim);font-variant-numeric:tabular-nums;letter-spacing:.03em}
+  #readout .unit{font-size:11px;letter-spacing:.16em;color:var(--inkFaint)}
+  #readout .tiny{margin-top:3px;font-size:9.5px;letter-spacing:.18em;color:var(--inkFaint)}
+  body[data-phase="wind"] #readout{opacity:1}
+  body[data-phase="release"] #readout{opacity:0}
+
+  #foot{display:none}
+  #strength{font-size:12px;letter-spacing:.3em;color:var(--inkDim);transition:color .5s,opacity .4s}
+  body[data-phase="wind"] #strength,body[data-phase="release"] #strength{opacity:0}
+  #strength.hot{color:rgba(var(--hot),.95)}
+  #hint{pointer-events:none;position:absolute;left:0;right:0;text-align:center;font-size:12.5px;letter-spacing:.1em;color:var(--inkDim);transition:opacity .8s;
+    animation:breathe 3.2s ease-in-out infinite}
+  #hint.off{opacity:0 !important;animation:none}
+  /* 冷启动时的「写一句」入口：只出现一次，不催、不带感叹号 */
+  #writeLine{position:absolute;left:50%;transform:translateX(-50%);border:1px solid rgba(233,230,223,.13);
+    background:rgba(255,255,255,.02);color:var(--inkDim);font:inherit;font-size:12.5px;letter-spacing:.1em;
+    padding:10px 16px;border-radius:999px;min-height:40px;opacity:0;pointer-events:none;visibility:hidden;
+    transition:opacity .6s, visibility 0s .6s, color .3s, border-color .3s}
+  #writeLine.show{opacity:1;pointer-events:auto;visibility:visible;transition:opacity .6s, visibility 0s 0s}
+  #writeLine span{opacity:.5;margin-left:2px}
+  #writeLine:active{color:var(--ink);border-color:rgba(233,230,223,.28)}
+  /* 存储不可用时的说明：一行小字，不弹窗、不打断 */
+  #storageNote{position:absolute;left:22px;right:22px;bottom:calc(72px + env(safe-area-inset-bottom));
+    font-size:11px;line-height:1.6;letter-spacing:.04em;color:var(--inkFaint);text-align:center;
+    opacity:0;visibility:hidden;pointer-events:none;transition:opacity .6s, visibility 0s .6s}
+  #storageNote.show{opacity:1;visibility:visible;transition:opacity .6s, visibility 0s 0s}
+  @keyframes breathe{0%,100%{opacity:.55}50%{opacity:.95}}
+
+  #endCol{position:absolute;left:0;right:0;bottom:calc(28px + env(safe-area-inset-bottom));
+    display:flex;flex-direction:column;align-items:center;gap:14px;
+    opacity:0;pointer-events:none;visibility:hidden;transition:opacity .7s, visibility 0s .7s}
+  #endCol.show{opacity:1;pointer-events:auto;visibility:visible;transition:opacity .7s, visibility 0s 0s}
+  body[data-phase="release"] #endCol{pointer-events:none;visibility:hidden}
+  #recallHint{font-size:11px;letter-spacing:.2em;color:var(--inkFaint);opacity:0;transition:opacity .6s}
+  #recallHint.show{opacity:1}
+  .btn{border:1px solid var(--hair);background:rgba(255,255,255,.03);color:var(--ink);font:inherit;font-size:13.5px;
+    letter-spacing:.14em;padding:11px 18px;border-radius:999px;min-height:44px;transition:background .3s,border-color .3s,opacity .4s}
+  .btn:active{background:rgba(255,255,255,.07)}
+  .btn.ghost{border-color:transparent;color:var(--inkDim);font-size:12.5px;padding:9px 12px}
+  .btn.primary{border-color:rgba(var(--cold),.45);color:#dfeee9}
+  /* 上、下（上、下）上弦手柄 */
+  .windb{position:absolute;right:calc((100% - 560px)/2 - 46px);top:50%;width:18px;height:190px;transform:translateY(-50%);
+    border-radius:9px;background:linear-gradient(90deg,#0c0d0f,#22252a 40%,#2f3339 50%,#1b1e22 70%,#0b0c0d);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 6px 18px rgba(0,0,0,.5);pointer-events:none}
+  .windb i{position:absolute;left:-7px;right:-7px;height:10px;border-radius:5px;background:linear-gradient(180deg,#3a3e45,#1a1d21);
+    box-shadow:0 1px 2px rgba(0,0,0,.6)}
+  .windb i.a{top:-8px}.windb i.b{bottom:-8px}
+  .windb span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-90deg) translateX(0);
+    white-space:nowrap;font-size:9px;letter-spacing:.3em;color:var(--inkFaint)}
+  @media (max-width:1012px){.windb{display:none}}
+
+  /* ---------- 纸片（对话 + 记录） ---------- */
+  .sheet{position:absolute;left:0;right:0;bottom:0;transform:translateY(102%);transition:transform .42s cubic-bezier(.2,.9,.2,1);
+    background:#1a1b1f;border-top:1px solid var(--hair);border-radius:18px 18px 0 0;padding:20px 22px calc(22px + env(safe-area-inset-bottom));
+    box-shadow:0 -20px 50px rgba(0,0,0,.55);touch-action:auto;user-select:text;-webkit-user-select:text}
+  .sheet.show{transform:translateY(0)}
+  .sheet h3{margin:0 0 4px;font-size:14.5px;font-weight:500;letter-spacing:.06em}
+  .sheet .sub{margin:0 0 14px;font-size:11.5px;line-height:1.6;color:var(--inkDim);letter-spacing:.03em}
+  .sheet .ta{position:relative}
+  .sheet textarea{width:100%;resize:none;border:1px solid var(--hair);border-radius:12px;background:#0f1012;color:var(--ink);
+    font:inherit;font-size:15px;line-height:1.6;padding:11px 12px;height:46px;min-height:46px;outline:none;transition:height .3s,border-color .3s}
+  .sheet textarea:focus{border-color:rgba(var(--hot),.4)}
+  .sheet .cnt{position:absolute;right:10px;bottom:7px;font-size:10px;color:var(--inkFaint);font-variant-numeric:tabular-nums}
+  .sheet .acts{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px}
+  .sheet .acts .r{display:flex;gap:6px}
+  .chk{display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--inkDim);letter-spacing:.04em}
+  .chk input{appearance:none;width:15px;height:15px;border:1px solid var(--inkFaint);border-radius:4px;margin:0;position:relative}
+  .chk input:checked{background:rgba(var(--hot),.85);border-color:rgba(var(--hot),.85)}
+  .chk input:checked:after{content:"";position:absolute;left:4px;top:1px;width:5px;height:9px;border:1.5px solid #17181b;border-top:0;border-left:0;transform:rotate(40deg)}
+  #memoPanel{padding-bottom:calc(130px + env(safe-area-inset-bottom))}
+  #memoList{list-style:none;margin:0;padding:0;max-height:34vh;overflow:auto;touch-action:pan-y}
+  #memoList li{padding:11px 0;border-bottom:1px solid var(--hair);display:flex;gap:12px;align-items:baseline}
+  #memoList li:last-child{border-bottom:0}
+  #memoList .w{flex:0 0 46px;font-size:10.5px;letter-spacing:.08em;color:var(--inkFaint);font-variant-numeric:tabular-nums}
+  #memoList .x{flex:1;font-size:13.5px;line-height:1.55;color:var(--ink);word-break:break-word}
+  #memoList .x u{text-decoration:none;color:var(--inkFaint);letter-spacing:.16em;font-size:11px}
+  #memoList .d{flex:0 0 20px;height:20px;border:0;background:none;color:var(--inkFaint);font-size:15px;line-height:1}
+  .empty{padding:22px 0;text-align:center;font-size:12px;color:var(--inkFaint);letter-spacing:.1em}
+  .scrim{position:absolute;inset:0;background:rgba(0,0,0,.42);opacity:0;pointer-events:none;transition:opacity .4s}
+  .scrim.show{opacity:1;pointer-events:auto}
+
+  /* ---------- 首次引导 ---------- */
+  #intro{position:absolute;inset:0;z-index:5;display:grid;place-items:center;padding:0 30px;background:#121316;
+    transition:opacity .6s;touch-action:auto;user-select:text;-webkit-user-select:text}
+  #intro.gone{opacity:0;pointer-events:none;visibility:hidden;transition:opacity .6s, visibility 0s .6s}
+  /* 引导层盖住时，底下的提示与入口不该透出来 */
+  body[data-intro="1"] #hint,
+  body[data-intro="1"] #writeLine{opacity:0 !important;visibility:hidden !important}
+  #intro .in{max-width:360px}
+  #intro .k{font-size:10px;letter-spacing:.5em;color:var(--inkFaint)}
+  #intro h1{margin:12px 0 10px;font-size:22px;font-weight:500;letter-spacing:.06em;line-height:1.5}
+  #intro p{margin:0 0 10px;font-size:13px;line-height:1.75;color:var(--inkDim)}
+  #intro p b{color:var(--ink);font-weight:500}
+  #intro .row{margin-top:22px;display:flex;justify-content:flex-end}
+</style>
+</head>
+<body data-phase="sleep">
+<div id="app">
+  <canvas id="stage"></canvas>
+
+  <div class="windb" aria-hidden="true"><i class="a"></i><i class="b"></i><span>上弦</span></div>
+
+  <div id="leadTop" class="layer"><div class="k">发条</div><div class="t" id="leadTxt"></div></div>
+  <button class="ico" id="btnAdd" aria-label="写下这件事">
+    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round">
+      <path d="M10 2.5 2.5 6.5 10 10.5 17.5 6.5 10 2.5Z"/><path d="M3 10.5 10 14.4 17 10.5"/><path d="M3 14 10 17.9 17 14"/>
+    </svg>
+  </button>
+  <button class="ico" id="btnMemo" aria-label="我写给发条的话">
+    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 3.5h12v13H8.5L4 12.5v-9Z"/><path d="M7 7.2h6M7 10.2h4.5"/>
+    </svg>
+  </button>
+  <button class="ico" id="btnSound" aria-label="声音开关">
+    <svg id="icoOn" width="21" height="21" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round">
+      <path d="M3.5 8.5h3l4-3.4v11.8l-4-3.4h-3z"/><path d="M14 8.2c1 .9 1 4.7 0 5.6"/><path d="M16.6 6c2 1.7 2 8.3 0 10"/></svg>
+    <svg id="icoOff" width="21" height="21" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" style="display:none">
+      <path d="M3.5 8.5h3l4-3.4v11.8l-4-3.4h-3z"/><path d="m14.5 9 4 4m0-4-4 4"/></svg>
+  </button>
+
+  <div id="readout"><div class="row"><span class="num" id="roNum">00.0</span><span class="unit" id="roUnit">圈</span></div><div class="tiny" id="roTiny">张 力</div></div>
+  <div id="foot"><div id="strength"></div></div>
+  <div id="hint">按住 拧</div>
+  <button id="writeLine" type="button">写下一句话，再拧 <span aria-hidden="true">›</span></button>
+  <div id="storageNote" role="status">这个浏览器不让本地保存。你能拧、能看它走完，只是刷新之后不会留下。</div>
+
+  <div id="endCol"><div id="recallHint">握一下，把它捡回来</div><button class="btn" id="btnNext">再写一件</button></div>
+
+  <div class="scrim" id="scrim"></div>
+
+  <section class="sheet" id="compose" role="dialog" aria-label="写下这件事">
+    <h3>这一件，压着你的是什么</h3>
+    <p class="sub">一句话就好。写给发条看，不是写给别人。</p>
+    <div class="ta"><textarea id="tx" rows="1" maxlength="40" placeholder="例：周三前交不出的那份作业"></textarea><span class="cnt" id="cnt">0/40</span></div>
+    <div class="acts">
+      <label class="chk"><input type="checkbox" id="anon" checked>只有机器读得到</label>
+      <div class="r"><button class="btn ghost" id="btnSkip">先不写</button><button class="btn primary" id="btnDone">拧进去</button></div>
+    </div>
+  </section>
+
+  <section class="sheet" id="memoPanel" role="dialog" aria-label="我写给发条的话">
+    <h3>我写给发条的话</h3>
+    <p class="sub">只存在这台设备的浏览器里。发条只认机械数值（圈数），不懂这些字。</p>
+    <ul id="memoList"></ul>
+    <div class="acts"><span class="chk" style="opacity:.7">仅本机 · 不云同步</span><button class="btn primary" id="btnCloseMemo">收起</button></div>
+  </section>
+
+  <div id="intro">
+    <div class="in">
+      <div class="k">发 条</div>
+      <h1>不催你去做。<br>只把最压着你的那件，<br>叠进一只发条。</h1>
+      <p>把一件事写成一句话，然后<b>按住齿轮，一直往上拧</b>。</p>
+      <p>拧得越多，它停得越晚；松手时越轻，它走得越久。<b>停住的那一刻，这件事就交出去了。</b></p>
+      <p style="color:#6c7077">这里没有待办、没有勾选、没有打卡。数据只在这个浏览器里，不上传。</p>
+      <div class="row"><button class="btn primary" id="btnGo">开始</button></div>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+'use strict';
+/* =========================================================================
+ * 发条 · 单文件手机端原型
+ * 参数模型（见 SPEC）：圈数 n 由「往上拧的手感速度（力）」反向决定；
+ * 松开后回旋时长 T = k² / v0，k = 203.5 → 同样 3 圈，拧得越猛，松开得越快。
+ * 螺旋发条本身是线性的（回旋匀减速），压力强度只体现在「圈数」上。
+ * ========================================================================= */
+const $ = s => document.querySelector(s);
+const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
+const lerp = (a, b, t) => a + (b - a) * t;
+const isTouch = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0);
+
+const cv = $('#stage');
+let ctx = cv.getContext('2d');          // let：性能自检时可临时换成计数代理
+let W = 0, H = 0, DPR = 1;
+
+/* ---------------- 可调常量 ---------------- */
+const CFG = {
+  RING_H: 208,          // 发条环半径（设计像素，随屏缩放）
+  FACE_R: 150,          // 齿轮半径（不变，保证触觉/视觉面积稳定）
+  LUNGE: 26,            // 上弦时中心最多向下让位的距离（画面上的「沉」）
+  T_STEPS_MAX: 20,      // 20 圈上限
+  T_STEP: 7.5,          // 参考手感下，每圈 7.5 秒（20 圈 = 150 秒）
+  RATE_REF: 1.1,        // 参考上弦速率（圈/秒）：这个速度松手，倍率 = 1
+  MUL_MIN: 0.62,        // 手感倍率下限：一把甩开 → 时长 × 0.62
+  MUL_MAX: 1.6,         // 手感倍率上限：慢慢放开 → 时长 × 1.6
+  T_CAP: 150,           // 硬上限 2 分 30 秒：无论怎么拧都不会超过
+  PULSE_MS: 1400,       // 每转一圈发一次心跳脉冲（默认关闭，可在设置里开）
+  CENTER: 26            // 顺时针过半后开始听见棘轮
+};
+
+/* ---------------- 小音频：棘轮 + 心跳 + 时钟滴答 + 停稳泛音（无持续底噪） ---------------- */
+const AudioKit = {
+  ac: null, master: null, on: true,
+  _ratchetAt: 0, _lastTick: 0, _pulseAt: 0, _pulseCount: 0, _pulseDirty: true,
+  ensure() {
+    if (this.ac) { if (this.ac.state === 'suspended') this.ac.resume(); return true; }
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return false;
+    try { this.ac = new AC(); } catch (e) { return false; }
+    const ac = this.ac;
+    this.master = ac.createGain();
+    const comp = ac.createDynamicsCompressor();
+    comp.threshold.value = -16; comp.ratio.value = 3; comp.attack.value = 0.004; comp.release.value = 0.2;
+    this.master.connect(comp).connect(ac.destination);
+    this.master.gain.value = this.on ? 0.9 : 0;
+    // 不做持续底噪：回旋时只靠时钟滴答发声，安静、干净
+    return true;
+  },
+  setOn(v) {
+    if (v && !this.ac) this.ensure();
+    this.on = v;
+    if (this.master) this.master.gain.setTargetAtTime(v ? 0.9 : 0, this.ac.currentTime, 0.05);
+  },
+  // 张力越高，棘轮越密越亮
+  ratchet(tn) {
+    if (!this.ac || !this.on) return;
+    const ac = this.ac, t = ac.currentTime;
+    tn = tn || 0;
+    if (t - this._ratchetAt < 0.028) return;
+    this._ratchetAt = t;
+    const src = ac.createBufferSource(); src.buffer = NOISE;
+    const bp = ac.createBiquadFilter(); bp.type = 'bandpass';
+    bp.frequency.value = 1900 + 2600 * tn; bp.Q.value = 2.6;
+    const g = ac.createGain();
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(0.05 + 0.06 * tn, t + 0.0015);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.016);
+    src.connect(bp).connect(g).connect(this.master);
+    src.start(t, Math.random() * 0.4, 0.03);
+  },
+  // 每转过一圈：一下心跳（张力高 → 更重更低）
+  pulse(tn) {
+    if (!this.ac || !this.on) return;
+    const ac = this.ac, t = ac.currentTime;
+    if (t - this._pulseAt < 0.11) return;         // 手太快时合并，避免糊成噪声
+    this._pulseAt = t; this._pulseDirty = true;
+    const o = ac.createOscillator(); o.type = 'sine';
+    o.frequency.setValueAtTime(lerp(118, 66, tn), t);
+    o.frequency.exponentialRampToValueAtTime(lerp(92, 50, tn), t + 0.16);
+    const g = ac.createGain();
+    const amp = 0.16 + 0.22 * tn;
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(amp, t + 0.012);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.34);
+    o.connect(g).connect(this.master); o.start(t); o.stop(t + 0.4);
+    // 齿轮咔：一记短促的金属泛音
+    const o2 = ac.createOscillator(); o2.type = 'triangle';
+    o2.frequency.value = 720 + 520 * tn;
+    const g2 = ac.createGain();
+    g2.gain.setValueAtTime(amp * 0.22, t + 0.012);
+    g2.gain.exponentialRampToValueAtTime(0.0001, t + 0.12);
+    o2.connect(g2).connect(this.master); o2.start(t + 0.012); o2.stop(t + 0.14);
+  },
+
+  /* 时钟式滴答：一「滴」一「答」交替，像老挂钟的擒纵爪落下。
+   * 由调用方按累计转角触发：转得快时密、慢时稀，停住前自然变疏。
+   * 三段叠加：极短高频「咔」+ 下滑的敲击音高 + 一点低频 body（手机上不刺耳）。
+   */
+  tick(strength, big) {
+    if (!this.ac) this.ensure();
+    if (!this.ac || !this.on) return;
+    const ac = this.ac, t = ac.currentTime;
+    const s = Math.max(0, Math.min(1, Number(strength) || 0));
+
+    this._tickFlip = (this._tickFlip || 0) + 1;
+    const isTock = this._tickFlip % 2 === 0;          // 单数「滴」，双数「答」
+    this._tickCount = (this._tickCount || 0) + 1;
+    const pitch   = isTock ? 1560 : 2080;             // 「答」低一点、闷一点
+    const noiseHz = isTock ? 3100 : 4200;
+    const amp = (big ? 1.18 : 1) * (isTock ? 0.115 : 0.14) * (0.6 + 0.4 * s);
+
+    // ① 擒纵爪落下：极短的高频噪声瞬态
+    const src = ac.createBufferSource(); src.buffer = NOISE;
+    const hp = ac.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 1400;
+    const bp = ac.createBiquadFilter(); bp.type = 'bandpass';
+    bp.frequency.value = noiseHz; bp.Q.value = 2.2;
+    const g = ac.createGain();
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(amp, t + 0.0008);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.018);
+    src.connect(hp).connect(bp).connect(g).connect(this.master);
+    src.start(t, Math.random() * 0.3, 0.03);
+
+    // ② 敲击体：快速下滑的正弦，给「木壳 / 金属」的音高感
+    const o = ac.createOscillator(); o.type = 'sine';
+    o.frequency.setValueAtTime(pitch, t);
+    o.frequency.exponentialRampToValueAtTime(pitch * 0.62, t + 0.035);
+    const g2 = ac.createGain();
+    g2.gain.setValueAtTime(0.0001, t);
+    g2.gain.exponentialRampToValueAtTime(amp * 0.85, t + 0.001);
+    g2.gain.exponentialRampToValueAtTime(0.0001, t + 0.055);
+    o.connect(g2).connect(this.master);
+    o.start(t); o.stop(t + 0.07);
+
+    // ③ 低频 body：避免手机上只剩刺耳的高频
+    const b = ac.createOscillator(); b.type = 'triangle';
+    b.frequency.setValueAtTime(isTock ? 320 : 390, t);
+    b.frequency.exponentialRampToValueAtTime(180, t + 0.03);
+    const g3 = ac.createGain();
+    g3.gain.setValueAtTime(0.0001, t);
+    g3.gain.exponentialRampToValueAtTime(amp * 0.30, t + 0.002);
+    g3.gain.exponentialRampToValueAtTime(0.0001, t + 0.045);
+    b.connect(g3).connect(this.master);
+    b.start(t); b.stop(t + 0.06);
+  },
+
+  // 松手一瞬：擒纵脱开的一声闷响
+  clunk() {
+    if (!this.ac) this.ensure();
+    if (!this.ac || !this.on) return;
+    const ac = this.ac, t = ac.currentTime;
+    const o = ac.createOscillator(); o.type = 'sine';
+    o.frequency.setValueAtTime(180, t);
+    o.frequency.exponentialRampToValueAtTime(70, t + 0.12);
+    const g = ac.createGain();
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(0.13, t + 0.006);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.18);
+    o.connect(g).connect(this.master);
+    o.start(t); o.stop(t + 0.2);
+  },
+  // 停稳：三音泛音，像发条最后收进去的一声叹息
+  settle() {
+    if (!this.ac || !this.on) return;
+    const ac = this.ac, t0 = ac.currentTime;
+    [659.25, 987.77, 1318.5].forEach((f, i) => {
+      const o = ac.createOscillator(); o.type = 'sine'; o.frequency.value = f;
+      const g = ac.createGain(); const t = t0 + i * 0.11;
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(0.055 / (1 + i * 0.6), t + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 2.2 + i * 0.5);
+      o.connect(g).connect(this.master); o.start(t); o.stop(t + 3.2);
+    });
+  }
+};
+// 预生成噪声缓冲
+(function () {
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if (!AC) return;
+  try {
+    const tmp = new AC(); const len = Math.floor(tmp.sampleRate * 0.5);
+    const b = tmp.createBuffer(1, len, tmp.sampleRate); const d = b.getChannelData(0);
+    for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+    window.NOISE = b; tmp.close && tmp.close();
+  } catch (e) { /* AudioContext 不可用时静默降级 */ }
+})();
+
+/* ---------------- 触觉 ---------------- */
+const Haptic = {
+  ok: typeof navigator.vibrate === 'function',
+  last: 0,
+  pulse(tn) {          // 每圈一下，张力和力越大越重
+    if (!this.ok) return;
+    const now = performance.now();
+    if (now - this.last < 90) return;   // 防抖
+    this.last = now;
+    const ms = Math.round(8 + 17 * tn);
+    try { navigator.vibrate(ms); } catch (e) {}
+  },
+  release(velocity01) {
+    if (!this.ok) return;
+    // 松开一瞬：一下比拧紧时更松的震动
+    try { navigator.vibrate(Array.from({ length: 4 }, () => [7, 16]).flat()); } catch (e) {}
+  },
+  lock() { if (this.ok) { try { navigator.vibrate([0, 12, 40, 12]); } catch (e) {} } },
+  settle() { if (this.ok) { try { navigator.vibrate([0, 16, 90, 30]); } catch (e) {} } }
+};
+
+/* ---------------- 状态 ----------------
+ * coil 是唯一的状态量，单位「圈」，范围 0–6：
+ *   coil = 6  → 拧到头（总时长档上限 10.5 分钟）
+ *   coil = 3  → 手柄默认位，是「3 圈 = 5 分钟」的锚点（v₀ = 220 px/s 时）
+ *   coil = 0  → 停稳
+ * 松开后回旋总时长  T = min(150 s, coil₀ · 7.5 s · clamp(√(1.1 / rate), 0.62, 1.6))
+ *   coil₀ = 拧了几圈（1–6），rate = 上弦速率（圈/秒，取最近 320 ms）。
+ *   圈数 1→20 是 20 倍跨度；手感只在 0.62–1.6 之间摆动。
+ *   ⚠️ 手感不能用「手指像素速度」：像素速度 = 行程/时间 ∝ 圈数，乘上去会把圈数约掉，
+ *     结果就是「怎么拧都是一分钟」。改用「圈/秒」才与总圈数无关。
+ *   → 圈数 = 「这件事有多重」，手感速度 = 「松开得多快」，两者一个正比一个反比。
+ * ---------------------------------------- */
+const S = {
+  phase: 'sleep',      // sleep | wind | release（没有 hold：按住期间就是 wind，松手直接进 release）
+  coil: 0,             // 当前圈数（连续值，0–6）
+  releaseFrom: 0,      // 回旋起点圈数
+  releaseT: 0,         // 已回旋秒数
+  releaseDur: 0,       // 回旋总时长
+  v0: CFG.V_REF,       // 回旋初速 px/s（松开一瞬的手感速度）
+  lead: '',            // 这一件的一句话
+  memoTurn: 0,
+  anon: true,
+  rateBuf: [],         // 最近若干毫秒的 (时刻, 圈数) 采样，用来算上弦速率
+  push: 0,             // 上弦下沉
+  zoom: 0,             // 上弦放大
+  heat: 0,             // 张力色
+  spin: 0,             // 齿轮实际转角（回旋 + 过冲）
+  hover: 0,            // 停稳后的弹簧过冲
+  settleAt: 0,
+  flash: 0,
+  t: 0, t0: Date.now(),
+  pressed: 0,
+  showEnd: false,
+  sleeping: true,
+  settledAway: false,      // 停稳发生在「你不在的时候」
+  lastSoundT: 0
+};
+
+/* ---------------- 存档 ---------------- */
+const KEY = 'fatiao.v1';
+
+/* 存储可用性探测：
+ * Safari 隐私模式 / 第三方存储被拦时，localStorage 存在但 setItem 会抛 QuotaExceededError，
+ * 或者干脆在访问时抛 SecurityError。原来这里全靠 try/catch 静默吞掉，
+ * 结果是「用户写了、刷新后没了」，且以为存下来了 —— 必须如实告知。
+ */
+const STORAGE_OK = (function () {
+  try {
+    const k = '__fatiao_probe__';
+    localStorage.setItem(k, '1');
+    const v = localStorage.getItem(k) === '1';
+    localStorage.removeItem(k);
+    return v;
+  } catch (e) { return false; }
+})();
+
+let store = load();
+function load() {
+  try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.v === 1) return s; } catch (e) {}
+  return { v: 1, coil: 0, lead: '', memoTurn: 0, anon: true, sound: true, pressed: 0,
+    rel: null, settledAt: 0, settledAwayAt: 0, bornAt: Date.now() - 26 * 3600e3, intro: false };
+}
+function save() {
+  store.coil = S.coil; store.lead = S.lead; store.memoTurn = S.memoTurn; store.anon = S.anon;
+  // 回旋中就把「从哪一刻开始、本来要走多久」一起存下来，
+  // 这样锁屏 / 刷新 / 关掉页面都不影响它继续走 —— 这是「交给它然后离开」能成立的前提
+  if (S.phase === 'release') {
+    // 起点只认「这次回旋自己的第一次」：同一段 dur 的重复落盘不能把它刷成「现在」。
+    // 只要 dur / from 变了，就说明是新一轮回旋，起点才重置。
+    const prev = store.rel;
+    const sameRun = prev && prev.from === S.releaseFrom &&
+      Math.abs((prev.dur || 0) - S.releaseDur) < 0.5;
+    store.rel = {
+      startedAt: (sameRun && !S.releaseStartAt) ? prev.startedAt : (S.releaseStartAt || Date.now()),
+      dur: S.releaseDur,
+      from: S.releaseFrom,
+      elapsed: S.releaseT || 0      // 备份「已经走了多久」：系统时间被改 / 跨时区时用它兜底
+    };
+  } else if (!S.keepRel) {
+    // ⚠️ 只有「确实已经停稳」才允许清掉回旋记录。
+    // 页面被卸载 / 冻结时 S.phase 可能还停在 sleep（step 没跑过），
+    // 这时若无条件写 null，就会把「它还在走」这件事抹掉 —— 这是本轮的 bug。
+    store.rel = null;
+  }
+  try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {}
+}
+
+/* ---------------- 布局 ---------------- */
+let L = {};
+function layout() {
+  const r = cv.getBoundingClientRect();
+  W = r.width; H = r.height;
+  DPR = Math.min(window.devicePixelRatio || 1, 3);
+  cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
+
+  /* 尺寸同时受宽和高约束（横屏 / 小屏都不会把齿轮顶出画面）：
+   *   宽：环直径 ≈ 0.5·W；高：环直径必须让得下「顶部那行话 + 底部提示与按钮」。
+   * 留白按比例给：上方 26%（至少 96px），下方 30%（至少 104px）。
+   */
+  // 矮屏时上下留白按比例收紧，让齿轮尽量居中（否则会浮在上半屏）
+  const short = H < 640;
+  const topPad = short ? Math.max(76, Math.round(H * 0.17)) : Math.max(110, Math.round(H * 0.20));
+  const botPad = short ? Math.max(84, Math.round(H * 0.17)) : Math.max(128, Math.round(H * 0.24));
+  // 设计基准：414 宽时环半径 208（直径 416）。用直径算，别把半径当直径。
+  const byW = W * 0.96;                                   // 环直径（按宽，几乎占满）
+  const byH = Math.max(220, (H - topPad - botPad) * 1.15); // 环直径（按高，环本来就比齿轮大一圈）
+  const DESIGN_D = CFG.RING_H * 2;                         // 416
+  const ringD = Math.min(byW, byH, DESIGN_D * 1.15);
+  const rs = clamp(ringD / DESIGN_D, 0.55, 1.2);
+  const R_ring = Math.max(96, ringD / 2);
+  // 齿轮半径跟着环走，但不超过设计值
+  const R_face = Math.min(CFG.FACE_R, R_ring * 0.70);
+  let cy = topPad + (H - topPad - botPad) / 2;
+  // 上弦会整体下沉，别让它沉出下边界
+  cy = Math.min(cy, H - botPad - R_face - CFG.LUNGE);
+  cy = Math.max(cy, topPad + R_face);
+  L = { rs, R_ring, C: { x: W / 2, y: cy }, R_face, R_hole: Math.max(34, R_face * 0.40),
+        R_out: R_ring, LUNGE: CFG.LUNGE, topPad, botPad };
+  cv.style.setProperty('--x', '');
+  placeReadout();
+  applyTexts();
+}
+function placeReadout() {
+  // 读数贴在那行话下面（都在环上方）
+  $('#readout').style.top = (L.topPad < 100 ? 96 : 108) + 'px';
+  // 提示语：环下面放得下就贴环下；放不下就退到屏幕底部，绝不压在环上
+  const ringBottom = Math.round(L.C.y + L.R_ring);
+  const roomBelow = H - ringBottom;
+  const top = roomBelow >= 54 ? ringBottom + 10 : (H + ringBottom) / 2 - 8;
+  $('#hint').style.top = Math.round(top) + 'px';
+}
+
+/* ---------------- 文案 ---------------- */
+function fmtSpan(ms) {            // 一秒的差别看得见：40 秒 / 1 分 20 秒 / 2 分钟
+  const s = Math.max(0, ms / 1000);
+  if (s < 3) return '3 秒内';
+  if (s < 60) return Math.round(s) + ' 秒';
+  const m = Math.floor(s / 60), r = Math.round(s - m * 60);
+  if (r === 0) return m + ' 分钟';
+  if (r === 60) return (m + 1) + ' 分钟';
+  return m + ' 分 ' + r + ' 秒';
+}
+const MAXC = () => CFG.T_STEPS_MAX;               // 20 圈
+/* 手感倍率 = 松开得多快。
+ * 关键：这里用「上弦速率」= 圈数 ÷ 上弦用时（圈/秒），**不是手指的像素速度**。
+ * 因为像素速度 = 行程/时间 ∝ 圈数，拿它去乘圈数会把圈数约掉 —— 那正是「怎么拧都是一分钟」的成因。
+ * 圈/秒 天然与「拧了几圈」脱钩，只看你拧得急不急。
+ */
+function speedMul(rate) {
+  const r = Math.sqrt(CFG.RATE_REF / Math.max(0.2, rate));   // 快 → <1，慢 → >1
+  return clamp(r, CFG.MUL_MIN, CFG.MUL_MAX);
+}
+// 回旋总时长（秒）：圈数（正比，1→20 圈是 20 倍）× 手感（反比）× 硬上限 150 秒
+function durOf(coil, rate) { return Math.min(CFG.T_CAP, coil * CFG.T_STEP * speedMul(rate)); }
+function quote() {
+  const s = S.lead.trim();
+  return s ? '「' + escapeHTML(s) + '」' : '';
+}
+function leadHTML() {
+  const q = quote();
+  const has = !!q;
+  switch (S.phase) {
+    case 'wind':
+      if (!has) return '就拧着。不用写字。';
+      return S.coil < 0.15 ? q : q + '<br><span class="hl">还在往上。</span>';
+
+    case 'release': {
+      const left = Math.max(0, S.releaseDur - S.releaseT);
+      return (has ? q + '<br>' : '') + '还剩 <b>' + fmtSpan(left * 1000) + '</b>，它自己会停。';
+    }
+    default:
+      if (S.settledAway) {
+        return has ? q + '<br>你在的时候它没停，你走了它停了。' : '你没看着的时候，它停了。';
+      }
+      if (S.showEnd) {
+        return has ? q + '<br>它停住了。' : '它停住了。你只是拧了一下，这也算。';
+      }
+      return has ? q : '';
+  }
+}
+function escapeHTML(s) { return s.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+function applyTexts() {
+  const ph = S.phase;
+  if (document.body.dataset.phase !== ph) document.body.dataset.phase = ph;
+  $('#readout').style.opacity = (ph === 'wind') ? '1' : '0';
+  $('#leadTxt').innerHTML = leadHTML();
+  refreshReadout();
+  if ($('#strength')) $('#strength').classList.toggle('hot', false);
+  const hint = $('#hint');
+  hint.classList.toggle('off', ph !== 'sleep' || S.showEnd || (store.pressed || 0) > 0);
+  hint.textContent = isTouch ? '按住齿轮，往上拧' : '按住齿轮，往上拖';
+  const endCol = $('#endCol');
+  const show = ph === 'sleep' && S.showEnd;
+  endCol.classList.toggle('show', !!show);
+  $('#recallHint').classList.toggle('show', !!show);
+  $('#btnNext').textContent = S.memoTurn ? '再写一件' : '写给发条一句话';
+  // 冷启动时，想写字的人需要一个看得见的入口（不是所有人都敢先拧）
+  const writeLine = $('#writeLine');
+  if (writeLine) {
+    const idle = ph === 'sleep' && !S.showEnd && !S.coil && !drag;
+    const hasLead = !!S.lead.trim();
+    // 空场永远给一个写作入口：
+    //   没写过 → 写第一句；写过 → 换一件事（不然想改写的人只能等停稳后点按钮）
+    const label = hasLead ? '换一件事，再拧' : '写下一句话，再拧';
+    if (writeLine.dataset.label !== label) {
+      writeLine.dataset.label = label;
+      writeLine.innerHTML = escapeHTML(label) + ' <span aria-hidden="true">›</span>';
+    }
+    writeLine.classList.toggle('show', !!idle);
+    const rb = Math.round(L.C.y + L.R_ring);
+    const room = H - rb;
+    writeLine.style.top = room >= 108
+      ? (rb + 44) + 'px'
+      : Math.round(Math.min(H - 54, rb + 22)) + 'px';
+  }
+  if (!S.showEnd && S.coil < 0.01 && ph === 'sleep') $('#strength').textContent = '';
+  $('#btnAdd').classList.toggle('on', !!S.memoTurn);
+  // 还没写过任何一句话时，「我写给发条的话」是空的，先不占位
+  $('#btnAdd').style.opacity = S.memoTurn ? '1' : '0';
+  $('#btnAdd').style.pointerEvents = S.memoTurn ? 'auto' : 'none';
+  // 「我写给发条的话」入口
+  $('#foot').style.opacity = 1;
+}
+function refreshReadout() {
+  const frac = clamp(S.coil / MAXC(), 0, 1);
+  if (S.phase === 'sleep' && S.coil < 0.01) { $('#strength').textContent = ''; $('#strength').classList.remove('hot'); return; }
+  $('#roNum').textContent = S.coil ? S.coil.toFixed(1) : '00.0';
+  const est = S.coil > 0.02 ? durOf(S.coil, windRate()) : 0;
+  const m = speedMul(windRate());
+  $('#roTiny').textContent = est
+    ? '松手后走 ' + fmtSpan(est * 1e3) + ' · ' + (m > 1.15 ? '你在慢慢放开' : m < 0.85 ? '你在用力甩开' : '不快不慢')
+    : '1 圈 = ' + CFG.T_STEP + ' 秒 · 拧到底 ' + fmtSpan(MAXC() * CFG.T_STEP) + ' 到顶';
+  $('#strength').textContent = strengthWord(frac);
+}
+function strengthWord(f) {
+  if (f < 0.18) return '轻';
+  if (f < 0.42) return '中';
+  if (f < 0.68) return '重';
+  if (f < 0.999) return '很重';
+  return '拧到底了';
+}
+/* ---------------- 输入：单指，按住往上拧 ---------------- */
+const DEG = Math.PI / 180;
+let drag = null;
+function pos(e) {                 // 归一化坐标 + 事件时间戳（手感速度靠它算）
+  const r = cv.getBoundingClientRect();
+  return { x: e.clientX - r.left, y: e.clientY - r.top, t: e.timeStamp || performance.now() };
+}
+function gearCenter() { return { x: L.C.x, y: L.C.y + S.push }; }
+function hitGear(p) {
+  const c = gearCenter();
+  return Math.sqrt((p.x - c.x) * (p.x - c.x) + (p.y - c.y) * (p.y - c.y)) <= L.R_face + 40;
+}
+/* 当前上弦速率（圈/秒）：取最近 320 ms 内「转了几圈 ÷ 用时」。
+ * 只用最近一小段，所以「先慢慢拧、最后一把甩」会被听成快的；
+ * 也不用总行程，所以它和「一共拧了几圈」彻底脱钩 —— 圈数才不会被约掉。
+ */
+function windRate(now) {
+  const buf = S.rateBuf;
+  if (!buf || buf.length < 3) return CFG.RATE_REF;
+  const last = buf[buf.length - 1];
+  const nowT = now || last.t || performance.now();
+  // 至少往回找 320 ms，保证窗口里有足够行程
+  let i = buf.length - 1;
+  while (i > 1 && nowT - buf[i - 1].t <= 320) i--;
+  const first = buf[i];
+  const span = Math.max(0.18, (last.t - first.t) / 1000);
+  const dCoil = Math.max(0, last.c - first.c);
+  return clamp(dCoil / span, 0.12, 20);
+}
+// 手指的瞬时像素速度（只用于触觉 / 声音的强弱，不参与时长）
+function fingerSpeed(p) {
+  if (!drag) return 300;
+  const dt = Math.max(4, p.t - drag.lt);
+  const ddx = p.x - drag.lx, ddy = p.y - drag.ly;
+  return Math.sqrt(ddx * ddx + ddy * ddy) * 1000 / dt;
+}
+
+cv.addEventListener('pointerdown', e => {
+  if (S.phase === 'release') return;
+  const p = pos(e);
+  if (!hitGear(p)) return;
+  if (!$('#intro').classList.contains('gone') || compose.classList.contains('show') || memoPanel.classList.contains('show')) return;
+  e.preventDefault();
+  try { cv.setPointerCapture(e.pointerId); } catch (err) {}
+  AudioKit.ensure();
+  drag = { id: e.pointerId, sx: p.x, sy: p.y, moved: 0, active: false,
+    recalled: S.showEnd, lx: p.x, ly: p.y, lt: p.t,
+    ang: Math.atan2(p.y - L.C.y - S.push, p.x - L.C.x) };
+  S.rateBuf = [];
+  S.pressed++; store.pressed = S.pressed;
+  applyTexts();
+});
+
+cv.addEventListener('pointermove', e => {
+  if (!drag || e.pointerId !== drag.id) return;
+  if (S.phase === 'release') { drag = null; return; }
+  e.preventDefault();
+  const p = pos(e);
+  const c = gearCenter();
+  const d = Math.sqrt((p.x - drag.sx) * (p.x - drag.sx) + (p.y - drag.sy) * (p.y - drag.sy));
+  drag.moved = Math.max(drag.moved, d);
+  // 这一帧里手指往上走了多少行程（px），以及绕中心转了多少弧度
+  const upDrive = Math.max(0, drag.ly - p.y);
+  drag.ly = p.y;                                   // 每帧都要更新，否则行程会从按下起反复累加
+  drag.lx = p.x; drag.lt = p.t;
+  const ang = Math.atan2(p.y - c.y, p.x - c.x);
+  let da = ang - drag.ang; if (da > Math.PI) da -= 2 * Math.PI; if (da < -Math.PI) da += 2 * Math.PI;
+  drag.ang = ang;
+  if (!drag.active) {
+    if (d < 5) return;
+    drag.active = true;
+    // 确认是「真的要上一个新的弦」了，才清掉上一次的停稳记录
+    S.settledAway = false; store.settledAwayAt = 0; store.settledAt = 0;
+    S.rateBuf = [{ t: p.t, c: S.coil }];
+    S.phase = 'wind';
+    S.sleeping = false;
+    applyTexts(); refreshReadout();
+  }
+  if (drag.recalled) return;                       // 停稳后握一下：只识别，不上弦
+  if (S.coil >= MAXC() - 1e-6) return;
+  if (da > 0) S.spin += Math.min(da, Math.PI) * 0.5;  // 顺时针绕：齿轮跟着转（手感回馈，不代表真实圈数）
+  const angDrive = Math.max(0, da) * Math.sqrt((p.x - c.x) * (p.x - c.x) + (p.y - c.y) * (p.y - c.y)) * 0.55;
+  const drive = Math.max(upDrive, angDrive);         // 约 50 px 行程 = 1 圈；往上拧或顺时针绕圈都算
+  const tn = clamp(S.coil / MAXC(), 0, 1);
+  const resist = lerp(1.0, 0.80, tn);                // 越拧越吃力（但别让人拧不到头）
+  const before = S.coil;
+  S.coil = Math.min(MAXC(), S.coil + (drive / 50) * resist);
+  if (S.coil > before) {
+    S.heat = Math.min(1, S.heat + (S.coil - before) * 0.22);
+    const c0 = Math.floor(before), c1 = Math.floor(S.coil);
+    if (c1 > c0) {                                   // 每整圈一次触觉 + 棘轮
+      Haptic.pulse(clamp(c1 / MAXC(), 0, 1));
+      if (store.pulse !== false) AudioKit.pulse(clamp(S.coil / MAXC(), 0, 1));
+      if (S.coil >= MAXC() - 1e-6) Haptic.lock();
+    }
+    AudioKit.ratchet(clamp(S.coil / MAXC(), 0, 1));
+  }
+  // 采样：只留最近 900 ms，速率从这里面取（12ms 去重，避免采样点过密）
+  const lastS = S.rateBuf[S.rateBuf.length - 1];
+  if (!lastS || p.t - lastS.t >= 12) S.rateBuf.push({ t: p.t, c: S.coil });
+  while (S.rateBuf.length > 2 && p.t - S.rateBuf[0].t > 900) S.rateBuf.shift();
+  refreshReadout();
+});
+function endDrag(e) {
+  if (!drag || (e && e.pointerId !== drag.id)) return;
+  const d = drag; drag = null;
+  if (S.phase === 'wind') {
+    if (d.recalled || S.coil < 0.05) {              // 握一下 = 把它捡回来
+      if (d.recalled) recall();
+      else { S.phase = 'sleep'; S.push = 0; applyTexts(); }
+      return;
+    }
+    const rate = windRate();                          // 圈/秒：松手前的手感
+    S.rate = rate;
+    S.v0 = Math.round(rate * 50);                     // 换算成等效像素速度，只喂给触觉 / 声音强度
+    S.releaseFrom = S.coil;
+    S.releaseDur = durOf(S.coil, rate);               // 圈数正比 × 手感反比，封顶 2 分 30 秒
+    S.releaseStartAt = Date.now();          // 墙钟起点：切后台、锁屏都算在内
+    S.releaseT = 0;
+    S.phase = 'release';
+    S.tickAcc = 0;
+    S.lastTickAt = 0;
+    S.releaseSpeed = 0;
+    AudioKit._tickFlip = 0;                 // 每轮从「滴」开始
+    AudioKit._tickCount = 0;                // 诊断计数每轮归零
+    save();                                  // 立刻落盘，拔腿就走也不丢
+    AudioKit.clunk();                        // 擒纵脱开的一声
+    Haptic.release(clamp(S.v0 / 600, 0, 1));
+    applyTexts(); refreshReadout();
+    return;
+  }
+  // 只是点了一下（没拖动）：什么都不改。
+  // 原来这里会把 S.phase 复位成 sleep，顺带把「你走了它停了」的落款改写掉。
+  applyTexts();
+}
+function recall() {
+  S.coil = 0; S.lead = ''; store.lead = ''; store.coil = 0;
+  store.settledAwayAt = 0; store.settledAt = 0; store.rel = null;
+  S.showEnd = false; S.phase = 'sleep'; S.heat = 0; S.zoom = 0; S.spin = 0; S.settleAt = 0;
+  S.settledAway = false;
+  save(); applyTexts();
+}
+cv.addEventListener('pointerup', endDrag);
+cv.addEventListener('pointercancel', endDrag);
+
+/* ---------------- 动画步进（可被演示钩子驱动） ---------------- */
+function step(dt, now) {
+  if (S.phase === 'release') {
+    // 墙钟是唯一依据：页面被切后台、帧被节流、甚至冻结，回来时都恰好走到该到的位置。
+    // （不要写成 max(累加, 墙钟)——那样一旦 rAF 恢复跳动，进度会一次跳很远。）
+    S.releaseT = S.releaseStartAt
+      ? (Date.now() - S.releaseStartAt) / 1000
+      : S.releaseT + dt;
+    const p = clamp(S.releaseT / Math.max(0.001, S.releaseDur), 0, 1);
+    const e = Math.pow(1 - p, 1.12);                // 匀减速，尾巴极长地「停稳」
+    const prev = S.coil;
+    S.coil = S.releaseFrom * e;
+    S.spin += (prev - S.coil) * (Math.PI / 2);
+    S.heat = Math.max(0, S.heat - dt * 0.28);
+    /* 回旋的「快慢」用角速度来衡量，而不是像素速度。
+     * 典型速度：设计上 3 圈 45 秒（每圈 2π 弧度），即约 0.42 rad/s；用它当 1.0。
+     * 这样速度感与屏幕尺寸、环半径无关，也才谈得上「快/慢」。
+     */
+    const dCoil = prev - S.coil;                       // 这一帧又松了多少圈（正数）
+    const radPerSec = dCoil * Math.PI * 2 / Math.max(dt, 1e-3);
+    S.releaseSpeed = clamp(radPerSec / 0.42, 0, 1);
+
+    /* 时钟滴答：按累计转过的角度触发，每 1/24 圈响一下（一圈 24 下）。
+     * 比 48 齿稀，比挂钟略密：慢拧时也能听见，快拧时不会糊成齿轮摩擦声。
+     * 回旋越慢，滴答自然越稀，停住前会明显慢下来。
+     */
+    S.tickAcc = (S.tickAcc || 0) + dCoil;
+    const TICK_STEP = 1 / 24;
+    let guard = 0;
+    // 只有真的响了一下，才扣掉这一格；否则这一格留着下次补响。
+    // （早先无条件扣，被节流跳过的格子就永远丢了，快慢差别也就听不出来。）
+    while (S.tickAcc >= TICK_STEP && guard++ < 6) {
+      if (S.lastTickAt && now - S.lastTickAt < 55) break;   // 极快时最短间隔，防糊成噪声
+      S.tickAcc -= TICK_STEP;
+      S.lastTickAt = now;
+      AudioKit.tick(S.releaseSpeed, false);
+    }
+
+    if (now - (S._leadAt || 0) > 300) { S._leadAt = now; $('#leadTxt').innerHTML = leadHTML(); }
+    if (p >= 1) settleToSleep();
+  }
+  // 回旋时的机械抖颤：抖动幅度 ∝ 剩余圈数，快到头时一顿一顿
+  if (S.phase === 'release') S.jitter = (S.coil / MAXC()) * 0.010;
+  else S.jitter = 0;
+  // 上弦：下沉 + 轻微放大
+  const wantPush = (S.phase === 'wind' && drag && drag.active && !drag.recalled) ? 1 : 0;
+  S.push += ((wantPush * CFG.LUNGE) - S.push) * Math.min(1, dt * 6);
+  S.zoom += (((S.phase === 'wind' && S.coil > 0) ? 1 : 0) - S.zoom) * Math.min(1, dt * 6);
+  // 停稳瞬间的弹簧过冲
+  if (S.settleAt) {
+    const st = (now - S.settleAt) / 1000;
+    const T = 1.7;
+    if (st < T) {
+      const amp = Math.pow(1 - st / T, 2);
+      S.hover = Math.sin(st * 23) * 3.6 * amp;
+      S.zoom = 0.035 * amp;
+    } else { S.hover = 0; S.settleAt = 0; S.zoom = 0; }
+  }
+  if (S.flash > 0) S.flash = Math.max(0, S.flash - dt * 1.4);
+}
+
+/* ---------------- 主循环 ---------------- */
+let prevNow = 0;
+function loop(now) {
+  const dt = Math.min(0.05, (now - (prevNow || now)) / 1000);
+  prevNow = now;
+  S.t = now / 1000;
+  step(dt, now);
+  draw(now);
+  requestAnimationFrame(loop);
+}
+
+function settleToSleep() {
+  S.releaseSpeed = 0;
+  S.tickAcc = 0;
+  S.coil = 0;
+  S.settleAt = performance.now();
+  S.spin = -8 * DEG;                                 // 「停摆」：齿轮定格
+  S.heat = 0;
+  AudioKit.settle();
+  Haptic.settle();
+  S.flash = 1;
+  S.phase = 'sleep';
+  store.coil = 0; store.pressed = 0; store.rel = null;
+  // 记住「停稳过」：关掉页面再打开，收尾按钮与「握一下」要还在
+  if (S.settledAway) store.settledAwayAt = Date.now();
+  else { store.settledAt = Date.now(); store.settledAwayAt = 0; }
+  S.showEnd = true;
+  save();
+  applyTexts(); refreshReadout();
+}
+
+/* ---------------- 绘制 ---------------- */
+function draw(now) {
+  const t = now / 1000;
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  drawBrushed();
+  const c = gearCenter();
+  const heat = clamp(S.heat, 0, 1);
+  const bounce = S.flash > 0 ? S.flash : 0;
+  // 极细坐标十字（纪念表盘的排版）
+  ctx.save();
+  ctx.strokeStyle = 'rgba(233,230,223,.05)'; ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.moveTo(0, Math.round(c.y) + .5); ctx.lineTo(W, Math.round(c.y) + .5);
+  ctx.moveTo(Math.round(c.x) + .5, 0); ctx.lineTo(Math.round(c.x) + .5, H); ctx.stroke();
+  ctx.restore();
+  drawRing(c, L.R_ring, heat, t, bounce);
+  drawGear(c, L.R_face, heat, t);
+  drawHand(c, L.R_ring, heat);
+}
+
+/* 拉丝金属背景（静态，缓存） */
+let bgCache = null;
+function drawBrushed() {
+  if (!bgCache || bgCache.w !== W || bgCache.h !== H) {
+    const off = document.createElement('canvas');
+    off.width = Math.round(W * DPR); off.height = Math.round(H * DPR);
+    const g = off.getContext('2d');
+    g.scale(DPR, DPR);
+    const rg = g.createRadialGradient(W * 0.5, H * 0.42, 20, W * 0.5, H * 0.5, Math.max(W, H) * 0.85);
+    rg.addColorStop(0, '#1e2024'); rg.addColorStop(0.55, '#15161a'); rg.addColorStop(1, '#0d0e10');
+    g.fillStyle = rg; g.fillRect(0, 0, W, H);
+    g.globalCompositeOperation = 'overlay';
+    for (let i = 0; i < 1100; i++) {
+      const y = Math.random() * H, x = Math.random() * W, len = 24 + Math.random() * 170;
+      g.strokeStyle = Math.random() < .5 ? 'rgba(255,255,255,.035)' : 'rgba(0,0,0,.05)';
+      g.lineWidth = Math.random() * 1.2 + 0.2;
+      g.beginPath(); g.moveTo(x, y); g.lineTo(x + len, y + (Math.random() - .5) * 1.6); g.stroke();
+    }
+    g.globalCompositeOperation = 'source-over';
+    const vg = g.createRadialGradient(W * .5, H * .46, Math.min(W, H) * .28, W * .5, H * .5, Math.max(W, H) * .72);
+    vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,.5)');
+    g.fillStyle = vg; g.fillRect(0, 0, W, H);
+    bgCache = { w: W, h: H, off };
+  }
+  ctx.drawImage(bgCache.off, 0, 0, W, H);
+}
+
+function mixColor(heatC, a) {
+  const r = Math.round(lerp(140, 241, heatC)), g = Math.round(lerp(182, 101, heatC)), b = Math.round(lerp(172, 44, heatC));
+  return 'rgba(' + r + ',' + g + ',' + b + ',' + Math.max(0, Math.min(1, a)).toFixed(3) + ')';
+}
+
+/* 齿轮：48 齿 + 60 刻 + 5 镂空 + 中心方孔；镂空里透出真的会松开的发条 */
+function drawGear(c, R, heat, t) {
+  const scale = 1 + S.zoom * 0.085 + Math.sin(t * 0.7) * 0.0012;
+  const jit = (S.jitter || 0) * (Math.sin(t * 37) * 0.6 + Math.sin(t * 61.3) * 0.4);
+  const rot = S.spin + S.hover * 0.002 + Math.sin(t * 0.5) * 0.0016 + jit;
+  ctx.save();
+  ctx.translate(c.x, c.y);
+  ctx.scale(scale, scale);
+
+  // 落影
+  ctx.save();
+  ctx.shadowColor = 'rgba(0,0,0,.7)'; ctx.shadowBlur = 30 + heat * 10; ctx.shadowOffsetY = 12;
+  ctx.beginPath(); ctx.arc(0, 0, R * 0.985, 0, Math.PI * 2);
+  ctx.fillStyle = '#0a0b0c'; ctx.fill();
+  ctx.restore();
+
+  // 张力光晕（拧得越紧，越暖）
+  if (heat > 0.02) {
+    const gg = ctx.createRadialGradient(0, 0, R * 0.35, 0, 0, R * 1.28);
+    gg.addColorStop(0, 'rgba(0,0,0,0)');
+    gg.addColorStop(0.72, mixColor(heat, 0.10 * heat));
+    gg.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = gg; ctx.beginPath(); ctx.arc(0, 0, R * 1.3, 0, Math.PI * 2); ctx.fill();
+  }
+
+  ctx.rotate(rot);
+  const TEETH = 48, tOut = R, root = R * 0.936, w = Math.PI / TEETH;
+  const gb = ctx.createLinearGradient(-R, -R, R, R);
+  gb.addColorStop(0, '#41454b'); gb.addColorStop(0.34, '#22252a'); gb.addColorStop(0.6, '#2e3237'); gb.addColorStop(1, '#141619');
+  ctx.beginPath();
+  for (let i = 0; i < TEETH; i++) {
+    const a0 = i / TEETH * Math.PI * 2;
+    const P = (fr, an) => [Math.cos(an) * fr, Math.sin(an) * fr];
+    const pts = [P(root, a0 - w * 0.88), P(tOut - 3, a0 - w * 0.52), P(tOut, a0 - w * 0.36), P(tOut, a0 + w * 0.36), P(tOut - 3, a0 + w * 0.52), P(root, a0 + w * 0.88)];
+    if (i === 0) ctx.moveTo(pts[0][0], pts[0][1]); else ctx.lineTo(pts[0][0], pts[0][1]);
+    for (let k = 1; k < pts.length; k++) ctx.lineTo(pts[k][0], pts[k][1]);
+  }
+  ctx.closePath();
+  ctx.fillStyle = gb; ctx.fill();
+  ctx.lineWidth = 1; ctx.strokeStyle = 'rgba(150,155,162,.32)'; ctx.stroke();
+  // 齿顶的高光只打在左上方（模拟一盏顶光）
+  for (let i = 0; i < TEETH; i++) {
+    const a0 = i / TEETH * Math.PI * 2;
+    const al = 0.04 + 0.46 * Math.max(0, Math.cos(a0 + Math.PI * 0.75));
+    ctx.beginPath(); ctx.arc(0, 0, tOut - 1.6, a0 - w * 0.4, a0 + w * 0.4);
+    ctx.strokeStyle = 'rgba(228,233,238,' + al.toFixed(3) + ')'; ctx.lineWidth = 2; ctx.stroke();
+  }
+
+  // 正面盘
+  const gf = ctx.createRadialGradient(-R * 0.32, -R * 0.38, R * 0.06, 0, 0, R);
+  gf.addColorStop(0, '#33373d'); gf.addColorStop(0.42, '#25282c'); gf.addColorStop(0.8, '#1b1d20'); gf.addColorStop(1, '#232629');
+  ctx.beginPath(); ctx.arc(0, 0, root * 0.995, 0, Math.PI * 2);
+  ctx.fillStyle = gf; ctx.fill();
+
+  // 车削纹
+  for (let i = 1; i < 28; i++) {
+    const r = root * (0.70 + i * 0.0098);
+    ctx.beginPath(); ctx.arc(0, 0, r, 0, Math.PI * 2);
+    ctx.strokeStyle = i % 3 === 0 ? 'rgba(255,255,255,.05)' : 'rgba(0,0,0,.10)';
+    ctx.lineWidth = 0.6; ctx.stroke();
+  }
+  // 60 刻线（带张力色）
+  for (let i = 0; i < 60; i++) {
+    const a = i / 60 * Math.PI * 2 - Math.PI / 2, major = i % 5 === 0;
+    const r1 = root * (major ? 0.885 : 0.928), r2 = root * 0.958;
+    ctx.beginPath();
+    ctx.moveTo(Math.cos(a) * r1, Math.sin(a) * r1); ctx.lineTo(Math.cos(a) * r2, Math.sin(a) * r2);
+    ctx.strokeStyle = major ? mixColor(heat, 0.62 + 0.3 * heat) : 'rgba(233,230,223,.26)';
+    ctx.lineWidth = major ? 1.8 : 1; ctx.stroke();
+  }
+  // 方向高光
+  const sh = ctx.createLinearGradient(-R, -R, R, R);
+  sh.addColorStop(0, 'rgba(255,255,255,.10)'); sh.addColorStop(0.38, 'rgba(255,255,255,0)');
+  sh.addColorStop(0.78, 'rgba(0,0,0,.22)'); sh.addColorStop(1, 'rgba(0,0,0,.42)');
+  ctx.beginPath(); ctx.arc(0, 0, root * 0.995, 0, Math.PI * 2); ctx.fillStyle = sh; ctx.fill();
+  ctx.lineWidth = 1.2; ctx.strokeStyle = 'rgba(0,0,0,.55)'; ctx.stroke();
+
+  // 5 个镂空：透出背景与发条
+  const holes = 5;
+  for (let i = 0; i < holes; i++) {
+    const a0 = i / holes * Math.PI * 2 + Math.PI / holes + Math.PI / 2;
+    const a1 = a0 + Math.PI * 2 / holes - 0.42;
+    const ri = root * 0.42, ro = root * 0.82;
+    ctx.beginPath();
+    ctx.arc(0, 0, ro, a0, a1);
+    ctx.arc(0, 0, ri, a1, a0, true);
+    ctx.closePath();
+    ctx.fillStyle = 'rgba(7,8,9,.9)'; ctx.fill();
+    ctx.save(); ctx.clip();
+    drawSpiral(ri, ro, heat);                         // 发条在洞里：拧紧时绕密，松开后只剩一圈
+    // 洞的内影
+    const hg = ctx.createLinearGradient(0, -root, 0, root);
+    hg.addColorStop(0, 'rgba(0,0,0,.55)'); hg.addColorStop(0.5, 'rgba(0,0,0,0)'); hg.addColorStop(1, 'rgba(0,0,0,.3)');
+    ctx.fillStyle = hg; ctx.fillRect(-root, -root, root * 2, root * 2);
+    ctx.restore();
+    ctx.strokeStyle = 'rgba(0,0,0,.7)'; ctx.lineWidth = 2.5; ctx.stroke();
+    ctx.strokeStyle = mixColor(heat, 0.22 + 0.4 * heat); ctx.lineWidth = 1; ctx.stroke();
+  }
+
+  // 盘面上的静态印记（不随齿轮转）：真表上字是印上去的，转的是齿轮本身。
+  // 当前位置在 rotate(rot) 之后，所以先反向转回来，画完再 restore。
+  ctx.save();
+  ctx.rotate(-rot);
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillStyle = 'rgba(233,230,223,.5)';
+  ctx.font = '600 ' + Math.round(R * 0.058) + 'px "Helvetica Neue",Arial,sans-serif';
+  ctx.fillText('F A T I A O', 0, root * 0.665);
+  ctx.strokeStyle = 'rgba(233,230,223,.34)'; ctx.lineWidth = 1.4; ctx.lineCap = 'round';
+  const ar = root * 0.80;
+  ctx.beginPath();
+  ctx.moveTo(0, -ar + R * 0.075); ctx.lineTo(0, -ar);
+  ctx.moveTo(-R * 0.022, -ar + R * 0.05); ctx.lineTo(0, -ar); ctx.lineTo(R * 0.022, -ar + R * 0.05);
+  ctx.stroke();
+  ctx.restore();
+
+  // 中心轮毂
+  const hub = ctx.createRadialGradient(-R * 0.04, -R * 0.05, 2, 0, 0, R * 0.30);
+  hub.addColorStop(0, '#41454b'); hub.addColorStop(0.72, '#26292d'); hub.addColorStop(1, '#181a1d');
+  ctx.beginPath(); ctx.arc(0, 0, R * 0.295, 0, Math.PI * 2); ctx.fillStyle = hub; ctx.fill();
+  ctx.lineWidth = 1; ctx.strokeStyle = 'rgba(0,0,0,.55)'; ctx.stroke();
+  // 上弦方孔（方头扳手）
+  const sq = R * 0.112, k = sq * 0.4;
+  ctx.beginPath();
+  ctx.moveTo(-sq + k, -sq); ctx.lineTo(sq - k, -sq); ctx.lineTo(sq, -sq + k); ctx.lineTo(sq, sq - k);
+  ctx.lineTo(sq - k, sq); ctx.lineTo(-sq + k, sq); ctx.lineTo(-sq, sq - k); ctx.lineTo(-sq, -sq + k); ctx.closePath();
+  const sg = ctx.createLinearGradient(-sq, -sq, sq, sq);
+  sg.addColorStop(0, '#060708'); sg.addColorStop(1, '#1b1d20');
+  ctx.fillStyle = sg; ctx.fill();
+  ctx.strokeStyle = 'rgba(255,255,255,.13)'; ctx.lineWidth = 1; ctx.stroke();
+
+  ctx.restore();
+}
+
+/* 螺旋发条：真螺线，3 圈 = 两侧各 3 条；松开时外圈先退、整条变淡 */
+const SPR_TURNS = 3;
+/* 螺旋的离屏缓存：
+ * 这条阿基米德螺线每帧要发 ~500 次 lineTo × 5 个镂空，是全部 Canvas 调用的绝大部分。
+ * 但它在两帧之间的变化极小（圈数变化 < 0.004 时肉眼无差别），所以缓存成图，按需重画。
+ */
+let spiralCache = null;
+function spiralLayer(ri, ro, heat, coil, vis) {
+  // 精度权衡：0.01 圈以上的变化肉眼看不出来，但会让缓存频繁失效。
+  // 回旋最长 3 分钟走 6 圈（约 0.03 圈/秒），按 0.01 圈粒度 ≈ 每 0.3 秒重画一次。
+  const key = [Math.round(ri), Math.round(ro), Math.round(heat * 24), Math.round(coil * 100), Math.round(vis * 12)].join('|');
+  if (spiralCache && spiralCache.key === key) return spiralCache.img;
+  // 缓存尺寸：以 ro 为半径的方图（不画在屏幕上，只当素材）
+  const size = Math.max(8, Math.ceil(ro * 2) + 4);
+  let off = spiralCache && spiralCache.off;
+  if (!off || off.width < size) { off = document.createElement('canvas'); off.width = size; off.height = size; }
+  const g = off.getContext('2d');
+  g.clearRect(0, 0, size, size);
+  g.save();
+  g.translate(size / 2, size / 2);
+  paintSpiral(g, ri, ro, heat, coil, vis);   // 直接传 2d context
+  g.restore();
+  spiralCache = { key, img: off, off };
+  return off;
+}
+function paintSpiral(g, ri, ro, heat, coil, vis) {
+  const norm = (coil / MAXC());
+  const gap = (ro - ri) / SPR_TURNS;
+  const start = -Math.PI / 2 + coil * 0.35;
+  const span = Math.PI * 2 * SPR_TURNS * (0.86 + 0.14 * norm);
+  const steps = 160;                                  // 有缓存兜底，画质优先（原来每帧 300 段）
+  for (let pass = 0; pass < 2; pass++) {
+    g.beginPath();
+    for (let i = 0; i <= steps; i++) {
+      const u = i / steps;
+      const th = u * Math.PI * 2 * SPR_TURNS;
+      const r = lerp(ri + gap * 0.35, ro - gap * 0.35, u);
+      const a = start + span * u;
+      const x = Math.cos(a) * r, y = Math.sin(a) * r;
+      // 阿基米德螺线（r 随转角线性增大）：松开时整条从外往里退
+      if (i === 0) g.moveTo(x, y); else g.lineTo(x, y);
+    }
+    if (pass === 0) {
+      g.strokeStyle = 'rgba(0,0,0,.85)'; g.lineWidth = 4.2; g.stroke();
+    } else {
+      const grad = g.createLinearGradient(-ro, -ro, ro, ro);
+      grad.addColorStop(0, 'rgba(214,221,228,' + (0.30 + 0.55 * vis).toFixed(3) + ')');
+      grad.addColorStop(0.5, 'rgba(150,158,167,' + (0.20 + 0.42 * vis).toFixed(3) + ')');
+      grad.addColorStop(1, mixColor(heat, 0.18 + 0.55 * vis * heat));
+      g.strokeStyle = grad; g.lineWidth = 2.1; g.stroke();
+    }
+  }
+  // 尾端的小钉
+  const a2 = start + span;
+  const r2 = lerp(ri + gap * 0.35, ro - gap * 0.35, 1);
+  g.beginPath();
+  g.arc(Math.cos(a2) * r2, Math.sin(a2) * r2, 3.2, 0, Math.PI * 2);
+  g.fillStyle = mixColor(heat, 0.5 + 0.5 * heat); g.fill();
+}
+// 调用方：直接贴缓存图（一次 drawImage 代替 ~500 次路径调用）
+function drawSpiral(ri, ro, heat) {
+  const coil = clamp(Number(S.coil) || 0, 0, MAXC());
+  const vis = Math.max(0, Math.min(1, 0.18 + 0.82 * (coil / MAXC())));
+  const img = spiralLayer(ri, ro, heat, coil, vis);
+  ctx.drawImage(img, -img.width / 2, -img.height / 2);
+}
+
+/* 外环：零位三角 + 60 分度（时间的骨架，但不显示数字） */
+function drawRing(c, Rr, heat, t, bounce) {
+  ctx.save();
+  ctx.translate(c.x, c.y);
+  ctx.beginPath(); ctx.arc(0, 0, Rr, 0, Math.PI * 2);
+  ctx.strokeStyle = 'rgba(233,230,223,.12)'; ctx.lineWidth = 1; ctx.stroke();
+  for (let i = 0; i < 60; i++) {
+    const a = i / 60 * Math.PI * 2 - Math.PI / 2;
+    const r1 = Rr + (i % 5 ? 3 : 7), r2 = Rr + (i % 5 ? 6 : 12);
+    ctx.beginPath(); ctx.moveTo(Math.cos(a) * r1, Math.sin(a) * r1); ctx.lineTo(Math.cos(a) * r2, Math.sin(a) * r2);
+    ctx.strokeStyle = i % 5 ? 'rgba(233,230,223,.09)' : 'rgba(233,230,223,.22)';
+    ctx.lineWidth = 1; ctx.stroke();
+  }
+  // 零位三角
+  const k = 1 + bounce * 0.35;
+  ctx.save();
+  ctx.translate(0, -Rr - 20); ctx.scale(k, k);
+  ctx.beginPath(); ctx.moveTo(0, 8); ctx.lineTo(-7, -3); ctx.lineTo(7, -3); ctx.closePath();
+  ctx.fillStyle = mixColor(heat, 0.5 + 0.45 * heat); ctx.fill();
+  ctx.fillStyle = 'rgba(233,230,223,.28)';
+  ctx.font = '8.5px "Helvetica Neue",Arial,sans-serif'; ctx.textAlign = 'center';
+  ctx.fillText('P U L L', 0, -14);
+  ctx.restore();
+  ctx.restore();
+}
+
+/* 指针：只在「拧着 / 回旋」时出现，从零位被拧出去，再慢慢退回 */
+function drawHand(c, Rr, heat) {
+  const show = S.coil > 0.004 || S.phase === 'wind';
+  if (!show) return;
+  const a = -Math.PI / 2 + S.coil * (Math.PI * 2 / MAXC());    // 从零位（PULL）起，20 圈正好转满 360°
+  const r1 = L.R_face + 16, r2 = Rr - 18;            // 只在齿轮外的环带上，不穿过齿轮、不顶到 PULL
+  ctx.save();
+  ctx.translate(c.x, c.y);
+  ctx.rotate(a);
+  ctx.strokeStyle = mixColor(heat, 0.35 + 0.45 * heat);
+  ctx.lineWidth = 1.4; ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.moveTo(0, -r1); ctx.lineTo(0, -r2); ctx.stroke();
+  ctx.beginPath(); ctx.arc(0, -(r2 + 6), 2.0, 0, Math.PI * 2);
+  ctx.fillStyle = mixColor(heat, 0.55 + 0.4 * heat); ctx.fill();
+  ctx.restore();
+}
+
+/* ---------------- 纸片 / 按钮 ---------------- */
+const compose = $('#compose'), memoPanel = $('#memoPanel'), scrim = $('#scrim'), tx = $('#tx');
+function openCompose() {
+  $('#intro').classList.add('gone');
+  scrim.classList.add('show'); compose.classList.add('show');
+  tx.value = S.lead || ''; updateCnt(); setTimeout(() => tx.focus(), 380);
+}
+function closeSheets() {
+  scrim.classList.remove('show'); compose.classList.remove('show'); memoPanel.classList.remove('show');
+  tx.blur();
+}
+function updateCnt() { $('#cnt').textContent = tx.value.length + '/40'; }
+tx.addEventListener('input', () => {
+  updateCnt();
+  tx.style.height = '46px';
+  tx.style.height = Math.min(120, tx.scrollHeight) + 'px';
+});
+$('#btnSkip').addEventListener('click', closeSheets);
+$('#btnDone').addEventListener('click', () => {
+  S.lead = tx.value.trim();
+  S.memoTurn = (S.memoTurn || 0) + 1;
+  S.anon = $('#anon').checked;
+  store.anon = S.anon;
+  store.intro = true;
+  S.showEnd = false; save();
+  (store.notes = store.notes || []).unshift({ t: Date.now(), s: S.lead });
+  store.notes = store.notes.slice(0, 200);
+  closeSheets(); applyTexts();
+});
+function openMemo() {
+  $('#intro').classList.add('gone');
+  const ul = $('#memoList');
+  const rows = (store.notes || []).slice(0, 40);
+  if (!rows.length && store.lead) rows.push({ t: Date.now(), s: store.lead });
+  if (!rows.length) {
+    ul.innerHTML = '<div class="empty">还没有。写了才会有。</div>';
+  } else {
+    ul.innerHTML = rows.map(r =>
+      '<li><span class="w">' + fmtDay(r.t) + '</span><span class="x">' +
+      (r.s ? escapeHTML(r.s) : '<u>只拧了圈，没有写字</u>') + '</span></li>').join('');
+  }
+  scrim.classList.add('show'); memoPanel.classList.add('show');
+}
+function fmtDay(ts) {
+  const d = new Date(ts);
+  return (d.getMonth() + 1) + '/' + d.getDate();
+}
+$('#writeLine').addEventListener('click', () => { AudioKit.ensure(); openCompose(); });
+$('#btnAdd').addEventListener('click', () => {
+  AudioKit.ensure();
+  if (store.memoTurn) openMemo(); else openCompose();
+});
+$('#btnCloseMemo').addEventListener('click', closeSheets);
+scrim.addEventListener('click', closeSheets);
+$('#btnNext').addEventListener('click', () => {
+  if (store.memoTurn) { S.showEnd = false; applyTexts(); openCompose(); }
+  else openCompose();
+});
+$('#btnMemo').addEventListener('click', () => { AudioKit.ensure(); openMemo(); });
+$('#btnSound').addEventListener('click', () => {
+  AudioKit.ensure();
+  const on = !AudioKit.on;
+  AudioKit.setOn(on);
+  store.sound = on; save();
+  $('#icoOn').style.display = on ? '' : 'none';
+  $('#icoOff').style.display = on ? 'none' : '';
+  $('#btnSound').style.color = on ? '' : '#5c6067';
+});
+$('#btnGo').addEventListener('click', () => {
+  AudioKit.ensure();
+  $('#intro').classList.add('gone');
+  document.body.dataset.intro = '0';
+  store.intro = true; save();
+});
+
+/* 从 store 恢复出界面状态。
+ * boot() 和「别的标签页改了存档」都走这一条，避免两处逻辑漂移。
+ * 返回 true 表示正在回旋（调用方据此决定要不要重置别的东西）。
+ */
+function restoreFromStore() {
+  S.lead = store.lead || '';
+  S.memoTurn = store.memoTurn || 0;
+  S.anon = store.anon !== false;
+  S.settledAway = false;
+  S.phase = 'sleep';
+  S.showEnd = false;
+  S.coil = 0;
+  S.releaseFrom = 0;
+  S.releaseDur = 0;
+  S.releaseT = 0;
+  S.releaseStartAt = 0;
+
+  // 上次离开时它还在走？接着走（走完了就直接停稳）
+  const rel = store.rel;
+  if (rel && rel.dur > 0 && rel.from > 0) {
+    const byWall = (Date.now() - rel.startedAt) / 1000;
+    const byBook = Number(rel.elapsed) || 0;
+    // 正常情况两者接近；系统时间被改、或跨时区时，取更「保守」的那个（已走得更久的）
+    let elapsed = (byWall >= 0 && byWall < rel.dur) ? Math.max(byWall, byBook) : byBook;
+    if (elapsed >= 0 && elapsed < rel.dur) {
+      S.phase = 'release';
+      S.releaseFrom = rel.from;
+      S.releaseDur = rel.dur;
+      S.releaseStartAt = rel.startedAt;
+      S.releaseT = elapsed;
+      S.coil = rel.from * Math.pow(1 - elapsed / rel.dur, 1.12);
+      S.heat = clamp(S.coil / MAXC(), 0, 1) * 0.6;
+      return true;
+    }
+    if (elapsed >= rel.dur) {
+      // 离开期间已经走完了：直接呈现停稳
+      S.showEnd = true;
+      S.settledAway = true;
+      store.settledAwayAt = Date.now();
+      store.rel = null;
+    }
+  }
+  if (store.settledAwayAt) { S.showEnd = true; S.settledAway = true; }
+  else if (store.settledAt) { S.showEnd = true; S.settledAway = false; }
+  return false;
+}
+
+/* ---------------- 启动 ---------------- */
+function boot() {
+  layout();
+  bgCache = null;
+  window.addEventListener('resize', () => { bgCache = null; layout(); });
+  window.addEventListener('orientationchange', () => setTimeout(() => { bgCache = null; layout(); }, 200));
+  S.pressed = store.pressed || 0;
+  restoreFromStore();
+  if (store.intro) $('#intro').classList.add('gone'); else $('#intro').classList.remove('gone');
+  document.body.dataset.intro = store.intro ? '0' : '1';
+  if (!STORAGE_OK) {
+    // 存储不可用：把「写下来的东西不会被记住」说清楚，否则用户以为存住了
+    const note = $('#storageNote');
+    if (note) note.classList.add('show');
+  }
+  AudioKit.on = store.sound !== false;
+  if (!AudioKit.on) { $('#icoOn').style.display = 'none'; $('#icoOff').style.display = ''; }
+  applyTexts(); refreshReadout();
+  const backgroundSave = () => {
+    // 离开时只「补写正在进行的那一次」，绝不清除已有记录
+    const wasSleep = S.phase === 'sleep';
+    S.keepRel = wasSleep && !!store.rel;
+    save();
+    S.keepRel = false;
+  };
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'hidden') backgroundSave();
+  });
+  window.addEventListener('pagehide', backgroundSave);
+  window.addEventListener('beforeunload', backgroundSave);
+
+  /* 多标签页同步：storage 事件只在「别的窗口改了值」时触发，自己写不会触发。
+   * 没有这一步，两个标签页各持一份内存快照，后落盘的会把先落盘的整个覆盖掉
+   *（A 在回旋、B 写了新的一句，A 一切后台就把 B 写的抹了）。
+   */
+  window.addEventListener('storage', (e) => {
+    if (e.key !== KEY) return;
+    let next;
+    try { next = e.newValue ? JSON.parse(e.newValue) : null; } catch (err) { return; }
+    if (!next || next.v !== 1) return;
+    if (drag) { drag = null; }                  // 正在按着的那根弦作废，以新存档为准
+    store = next;
+    restoreFromStore();
+    applyTexts(); refreshReadout();
+  });
+
+  requestAnimationFrame(loop);
+}
+boot();
+
+/* ---------------- 演示 / 录屏钩子（不改业务逻辑，只驱动状态） ---------------- */
+window.FATIAO = {
+  S, CFG, L: () => L, MAXC,
+  windTo(n) { S.coil = clamp(n, 0, MAXC()); S.spin = S.coil * (Math.PI / 2); S.heat = clamp(S.coil / MAXC(), 0, 1); applyTexts(); refreshReadout(); return S.coil; },
+  spinTo(a) { S.spin = a; },
+  releaseAt(v0) {
+    S.rate = v0 || CFG.RATE_REF; S.releaseFrom = S.coil || MAXC();
+    S.coil = S.releaseFrom;
+    S.releaseDur = durOf(S.coil, S.rate); S.releaseT = 0;
+    S.releaseStartAt = Date.now();
+    S.tickAcc = 0; S.lastTickAt = 0; S.releaseSpeed = 0;
+    AudioKit._tickFlip = 0; AudioKit._tickCount = 0;
+    S.phase = 'release'; applyTexts(); return S.releaseDur;
+  },
+  progress(frac) { if (S.phase === 'release') S.releaseT = S.releaseDur * frac; },
+  finish() { if (S.phase === 'release') { S.releaseT = S.releaseDur; } settleToSleep(); },
+  lead(s) { S.lead = s; store.lead = s; applyTexts(); },
+  showEnd(on) { S.showEnd = !!on; applyTexts(); },
+  reset() { S.coil = 0; S.lead = ''; store.lead = ''; store.coil = 0; store.memoTurn = 0; store.settledAwayAt = 0; store.settledAt = 0; store.rel = null; S.settledAway = false; store.intro = true; S.showEnd = false; S.phase = 'sleep'; S.heat = 0; S.zoom = 0; S.push = 0; S.spin = 0; S.releaseStartAt = 0; save(); applyTexts(); refreshReadout(); },
+  compose(open) { open ? openCompose() : closeSheets(); },
+  setLeadText(s) { tx.value = s; updateCnt(); },
+  // 只读诊断：把音频当前状态暴露出来（不影响任何行为，供自动化与排查用）
+  audioInfo() {
+    const a = AudioKit;
+    return {
+      ctx: a.ac ? a.ac.state : 'none',
+      time: a.ac ? +a.ac.currentTime.toFixed(2) : 0,
+      on: !!a.on,
+      masterGain: a.master ? +a.master.gain.value.toFixed(3) : null,
+      humGain: 0,   // 已移除持续底噪
+      speed: +(S.releaseSpeed || 0).toFixed(3),
+      ticks: AudioKit._tickCount || 0,
+      phase: S.phase
+    };
+  },
+  intro(show) {
+    $('#intro').classList.toggle('gone', !show);
+    document.body.dataset.intro = show ? '1' : '0';
+    store.intro = !show; save();          // 与按钮行为保持一致，避免「刷新又弹引导」
+  },
+  save() { save(); return JSON.parse(localStorage.getItem(KEY) || '{}'); },   // 供自动化测试落盘
+  applyTexts() { applyTexts(); return true; },
+  tick(dt, n) { const now = performance.now(); for (let i = 0; i < (n || 1); i++) step(dt || 0.016, now); },
+  // 性能自检：连续 n 次完整绘制，返回单次平均耗时（ms）
+  bench(n) {
+    const k = n || 60; const t0 = performance.now();
+    for (let i = 0; i < k; i++) draw(performance.now());
+    return (performance.now() - t0) / k;
+  },
+  // 螺旋缓存的自检：连续两次绘制是否会命中缓存
+  spiralHealth() {
+    const before = spiralCache ? spiralCache.key : null;
+    draw(performance.now());
+    const k1 = spiralCache ? spiralCache.key : null;
+    draw(performance.now());
+    const k2 = spiralCache ? spiralCache.key : null;
+    return { hasCache: !!spiralCache, stableBetweenFrames: k1 === k2, key: k1, prev: before };
+  }
+};
+})();
+</script>
+</body>
+</html>
+
